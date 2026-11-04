@@ -646,6 +646,10 @@
         "named": true
       },
       {
+        "type": "jsx_fragment",
+        "named": true
+      },
+      {
         "type": "lazy_expression",
         "named": true
       },
@@ -3893,6 +3897,33 @@
         {
           "type": "jsx_element_self_closing",
           "named": true
+        },
+        {
+          "type": "jsx_fragment",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "jsx_fragment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "_simple_expression",
+          "named": true
+        },
+        {
+          "type": "jsx_children_spread",
+          "named": true
+        },
+        {
+          "type": "jsx_fragment",
+          "named": true
         }
       ]
     }
@@ -3941,6 +3972,10 @@
       "types": [
         {
           "type": "_simple_expression",
+          "named": true
+        },
+        {
+          "type": "jsx_fragment",
           "named": true
         }
       ]
@@ -7222,6 +7257,14 @@
   },
   {
     "type": "</",
+    "named": false
+  },
+  {
+    "type": "</>",
+    "named": false
+  },
+  {
+    "type": "<>",
     "named": false
   },
   {

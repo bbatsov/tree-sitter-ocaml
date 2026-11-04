@@ -1,0 +1,258 @@
+==============================
+Empty fragment
+:language(ocaml_mlx)
+==============================
+
+let x = <></>
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_fragment))))
+
+==============================
+Fragment with children of several kinds
+:language(ocaml_mlx)
+==============================
+
+let x = <><p /> a "b"</>
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_fragment
+        (jsx_expression
+          (jsx_element_self_closing
+            (jsx_tag
+              (value_name))))
+        (value_path
+          (value_name))
+        (string
+          (string_content))))))
+
+==============================
+Fragment spanning lines, with an element right after "<>"
+:language(ocaml_mlx)
+==============================
+
+let x =
+  <>
+    <p>a</p>
+  </>
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_fragment
+        (jsx_expression
+          (jsx_element_opening
+            (jsx_tag
+              (value_name)))
+          (value_path
+            (value_name))
+          (jsx_element_closing
+            (jsx_tag
+              (value_name))))))))
+
+==============================
+Fragment as a child of an element
+:language(ocaml_mlx)
+==============================
+
+let x = <div><>a</></div>
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_expression
+        (jsx_element_opening
+          (jsx_tag
+            (value_name)))
+        (jsx_fragment
+          (value_path
+            (value_name)))
+        (jsx_element_closing
+          (jsx_tag
+            (value_name)))))))
+
+==============================
+Nested fragments
+:language(ocaml_mlx)
+==============================
+
+let x = <><>a</></>
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_fragment
+        (jsx_fragment
+          (value_path
+            (value_name)))))))
+
+==============================
+Fragment children spread
+:language(ocaml_mlx)
+==============================
+
+let x = <>...xs</>
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_fragment
+        (jsx_children_spread
+          (value_path
+            (value_name)))))))
+
+==============================
+Fragment as a prop value
+:language(ocaml_mlx)
+==============================
+
+let x = <Layout header=<>a</> />
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (jsx_expression
+        (jsx_element_self_closing
+          (jsx_tag
+            (module_name))
+          (jsx_prop
+            (jsx_prop_name
+              (label_name))
+            (jsx_prop_value
+              (jsx_fragment
+                (value_path
+                  (value_name))))))))))
+
+==============================
+Fragment as a parenthesized argument
+:language(ocaml_mlx)
+==============================
+
+let x = f (<>a</>)
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (value_name)
+      body: (application_expression
+        function: (value_path
+          (value_name))
+        argument: (parenthesized_expression
+          expression: (jsx_fragment
+            (value_path
+              (value_name))))))))
+
+==============================
+Operator sanity: "<>" stays the inequality operator
+:language(ocaml_mlx)
+==============================
+
+let _ = if a <> b then <p /> else <br />
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (any_pattern)
+      body: (if_expression
+        condition: (infix_expression
+          left: (value_path
+            (value_name))
+          operator: (rel_operator)
+          right: (value_path
+            (value_name)))
+        (then_clause
+          expression: (jsx_expression
+            (jsx_element_self_closing
+              (jsx_tag
+                (value_name)))))
+        (else_clause
+          expression: (jsx_expression
+            (jsx_element_self_closing
+              (jsx_tag
+                (value_name)))))))))
+
+==============================
+Operator sanity: "( <> )" as a value
+:language(ocaml_mlx)
+==============================
+
+let _ = List.for_all2 ( <> ) a b
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (any_pattern)
+      body: (application_expression
+        function: (value_path
+          (module_path
+            (module_name))
+          (value_name))
+        argument: (value_path
+          (parenthesized_operator
+            (rel_operator)))
+        argument: (value_path
+          (value_name))
+        argument: (value_path
+          (value_name))))))
+
+==============================
+Operator sanity: "</>" is an ordinary operator when defined and applied
+:language(ocaml_mlx)
+==============================
+
+let ( </> ) a b = a
+let _ = a </> b
+
+---
+
+(compilation_unit
+  (value_definition
+    (let_binding
+      pattern: (parenthesized_operator
+        (rel_operator))
+      (parameter
+        pattern: (value_pattern))
+      (parameter
+        pattern: (value_pattern))
+      body: (value_path
+        (value_name))))
+  (value_definition
+    (let_binding
+      pattern: (any_pattern)
+      body: (infix_expression
+        left: (value_path
+          (value_name))
+        operator: (rel_operator)
+        right: (value_path
+          (value_name))))))
